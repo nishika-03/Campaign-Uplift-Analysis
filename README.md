@@ -4,7 +4,7 @@
 
 **Data:** dunnhumby *The Complete Journey*: 1.47 million transactions from 2,469 households over one year, plus campaign targeting, coupons and redemptions. The data is loaded through the open-source [`completejourney`](https://github.com/bradleyboehmke/completejourney) package. It is not stored in this repo.
 
-**Tools:** SQL (DuckDB), Python (pandas, SciPy), Matplotlib.
+**Tools:** SQL (DuckDB, Spark SQL), Python (pandas, PySpark, SciPy), Matplotlib, Microsoft Fabric and Power BI.
 
 ---
 
@@ -52,6 +52,10 @@ Type A campaigns get more than twice the redemption rate of Types B and C (16.6%
 - **The pre-period is short.** Using 4 weeks can make the baseline noisy.
 - **Currency:** values are in US dollars, because the data comes from a US retailer.
 
+## Microsoft Fabric version
+
+The `fabric/` folder rebuilds the pipeline on Microsoft Fabric. The raw Parquet files go into a Lakehouse. A PySpark notebook (`fabric/campaign_uplift_fabric.ipynb`) writes Delta tables, and a Direct Lake Power BI report uses the measures in `fabric/powerbi_measures.dax`. See [fabric/README.md](fabric/README.md) for the steps.
+
 ## How to run
 
 ```bash
@@ -69,4 +73,5 @@ src/get_data.py           data download and conversion to Parquet
 src/stats.py              runs the SQL, household-level DiD with 95% CIs
 src/charts.py             charts
 outputs/                  scorecards (CSV) and charts (PNG)
+fabric/                   Microsoft Fabric notebook (PySpark), Power BI DAX measures, setup guide
 ```

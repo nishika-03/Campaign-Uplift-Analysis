@@ -1,0 +1,32 @@
+// Power BI measures for the Fabric semantic model built on the Lakehouse tables.
+// Create these on the campaign_scorecard table (Home > New measure).
+
+Campaigns = COUNTROWS ( campaign_scorecard )
+
+Households Reached = SUM ( campaign_scorecard[reach] )
+
+Redemption Rate =
+DIVIDE ( SUM ( campaign_scorecard[redeeming_households] ), [Households Reached] )
+
+Conversion Gap During (pp) =
+AVERAGE ( campaign_scorecard[conversion_gap] ) * 100
+
+Conversion Gap Before (pp) =
+AVERAGE ( campaign_scorecard[pre_conversion_gap] ) * 100
+
+Gap Attributable to Campaign (pp) =
+[Conversion Gap During (pp)] - [Conversion Gap Before (pp)]
+
+Avg Weekly Uplift per Household =
+AVERAGE ( campaign_scorecard[did_weekly_uplift_per_hh] )
+
+Est. Incremental Sales =
+SUM ( campaign_scorecard[est_incremental_sales] )
+
+Incremental Sales per Household Reached =
+DIVIDE ( [Est. Incremental Sales], [Households Reached] )
+
+// On fact_weekly_sales
+Total Sales = SUM ( fact_weekly_sales[sales_value] )
+Total Baskets = SUM ( fact_weekly_sales[baskets] )
+Avg Basket Value = DIVIDE ( [Total Sales], [Total Baskets] )
